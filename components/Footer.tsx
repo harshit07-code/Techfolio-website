@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/public/images/logo-dark.png";
 
 export default function Footer() {
   return (
@@ -10,22 +12,22 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="col-span-12 lg:col-span-4 space-y-4">
             <Link href="/" className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <span className="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-lg font-black">T</span>
-              Techfolio
+          
+         <Image src={logo} alt="logo" width={130} height={100} />
             </Link>
             <p className="text-neutral-400 text-sm max-w-sm leading-relaxed">
               Architecting high-scale digital solutions, custom enterprise software, next-gen cloud platforms, and intelligent AI applications.
             </p>
             <div className="flex gap-4 pt-2">
-              <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
+              <Link href="#" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
                 <span className="material-symbols-outlined text-lg">share</span>
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
+              </Link>
+              <Link href="#" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
                 <span className="material-symbols-outlined text-lg">code</span>
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
+              </Link>
+              <Link href="mailto:techfolio.tech@gmail.com" className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-secondary transition-colors">
                 <span className="material-symbols-outlined text-lg">mail</span>
-              </a>
+              </Link>
             </div>
           </div>
 

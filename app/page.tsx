@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import CaseStudyCard from "@/components/CaseStudyCard";
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -406,62 +407,37 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-surface-container-lowest rounded-card overflow-hidden border border-outline-variant/20 group hover:shadow-xl transition-all">
-              <div className="h-56 bg-primary-container p-6 flex flex-col justify-between text-white relative">
-                <span className="text-xs font-mono px-3 py-1 bg-white/10 rounded-full w-max">FINTECH</span>
-                <div>
-                  <h3 className="text-xl font-bold">Pulse Finance Platform</h3>
-                  <p className="text-xs text-neutral-300 mt-1">Real-time wealth management & analytics dashboard.</p>
-                </div>
-              </div>
-              <div className="p-6 space-y-4">
-                <div className="flex justify-between text-xs text-on-surface-variant">
-                  <span>Impact</span>
-                  <span className="font-bold text-secondary">+280% User Engagement</span>
-                </div>
-                <Link href="/portfolio" className="block text-center w-full py-2.5 bg-surface-container hover:bg-secondary hover:text-white rounded-full text-xs font-semibold transition-colors">
-                  Explore Case Study
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-surface-container-lowest rounded-card overflow-hidden border border-outline-variant/20 group hover:shadow-xl transition-all">
-              <div className="h-56 bg-neutral-900 p-6 flex flex-col justify-between text-white relative">
-                <span className="text-xs font-mono px-3 py-1 bg-white/10 rounded-full w-max">ENTERPRISE SAAS</span>
-                <div>
-                  <h3 className="text-xl font-bold">Blueprint ERP Suite</h3>
-                  <p className="text-xs text-neutral-300 mt-1">Global supply chain management and 3D wireframe tools.</p>
-                </div>
-              </div>
-              <div className="p-6 space-y-4">
-                <div className="flex justify-between text-xs text-on-surface-variant">
-                  <span>Scale</span>
-                  <span className="font-bold text-secondary">50k+ Active Enterprise Seats</span>
-                </div>
-                <Link href="/portfolio" className="block text-center w-full py-2.5 bg-surface-container hover:bg-secondary hover:text-white rounded-full text-xs font-semibold transition-colors">
-                  Explore Case Study
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-surface-container-lowest rounded-card overflow-hidden border border-outline-variant/20 group hover:shadow-xl transition-all">
-              <div className="h-56 bg-secondary p-6 flex flex-col justify-between text-white relative">
-                <span className="text-xs font-mono px-3 py-1 bg-white/10 rounded-full w-max">AI & ML</span>
-                <div>
-                  <h3 className="text-xl font-bold">NeuralPath Logistics</h3>
-                  <p className="text-xs text-neutral-100 mt-1">Predictive AI engine for route & inventory optimization.</p>
-                </div>
-              </div>
-              <div className="p-6 space-y-4">
-                <div className="flex justify-between text-xs text-on-surface-variant">
-                  <span>Efficiency</span>
-                  <span className="font-bold text-secondary">-40% Operating Costs</span>
-                </div>
-                <Link href="/portfolio" className="block text-center w-full py-2.5 bg-surface-container hover:bg-secondary hover:text-white rounded-full text-xs font-semibold transition-colors">
-                  Explore Case Study
-                </Link>
-              </div>
-            </div>
+            {[
+              {
+                category: "FINTECH",
+                title: "Pulse Finance Platform",
+                description: "Real-time wealth management & analytics dashboard.",
+                metricLabel: "Impact",
+                metricValue: "+280% User Engagement",
+                link: "/portfolio",
+                bgClass: "bg-primary-container text-white",
+              },
+              {
+                category: "ENTERPRISE SAAS",
+                title: "Blueprint ERP Suite",
+                description: "Global supply chain management and 3D wireframe tools.",
+                metricLabel: "Scale",
+                metricValue: "50k+ Active Enterprise Seats",
+                link: "/portfolio",
+                bgClass: "bg-neutral-900 text-white",
+              },
+              {
+                category: "AI & ML",
+                title: "NeuralPath Logistics",
+                description: "Predictive AI engine for route & inventory optimization.",
+                metricLabel: "Efficiency",
+                metricValue: "-40% Operating Costs",
+                link: "/portfolio",
+                bgClass: "bg-secondary text-white",
+              }
+            ].map((study, idx) => (
+              <CaseStudyCard key={idx} {...study} />
+            ))}
           </div>
         </div>
       </section>
@@ -521,27 +497,52 @@ export default function Home() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setContactSubmitted(true);
+                    const form = e.currentTarget;
+                    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+                    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+                    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
+                    
+                    try {
+                      const res = await fetch("/api/contact", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ name, email, message }),
+                      });
+                      
+                      if (res.ok) {
+                        setContactSubmitted(true);
+                      } else {
+                        alert("Failed to submit. Please try again.");
+                      }
+                    } catch (error) {
+                      console.error("Submission error", error);
+                      alert("An error occurred. Please try again.");
+                    }
                   }}
                   className="space-y-4 pt-2"
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                       type="text"
+                      name="name"
                       required
                       placeholder="Your Name"
                       className="bg-white/10 border border-white/20 text-white placeholder-white/60 px-5 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white"
                     />
                     <input
                       type="email"
+                      name="email"
                       required
                       placeholder="Work Email"
                       className="bg-white/10 border border-white/20 text-white placeholder-white/60 px-5 py-3.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-white"
                     />
                   </div>
                   <textarea
+                    name="message"
                     required
                     rows={3}
                     placeholder="Tell us about your project goals or tech stack requirements..."

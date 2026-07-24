@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import logo from "../public/images/logo.png";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -19,8 +21,7 @@ export default function Navbar() {
     <nav className="bg-surface/90 backdrop-blur-md text-primary sticky top-0 z-50 shadow-sm border-b border-surface-container/50">
       <div className="flex justify-between items-center w-full px-6 md:px-margin-desktop py-4 max-w-container-max mx-auto">
         <Link href="/" className="text-2xl font-bold tracking-tight text-primary flex items-center gap-2">
-          <span className="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-lg font-black">T</span>
-          Techfolio
+         <Image src={logo} alt="logo" width={130} height={100} />
         </Link>
 
         {/* Desktop Navigation */}
