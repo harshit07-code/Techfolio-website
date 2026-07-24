@@ -141,7 +141,7 @@ export default function AboutPage() {
       </section>
 
       {/* Evolution Timeline */}
-      <section className="py-24 bg-background">
+      {/* <section className="py-24 bg-background">
         <div className="max-w-container-max mx-auto px-6 md:px-margin-desktop space-y-16">
           <div className="text-center space-y-3">
             <span className="text-xs font-bold text-secondary uppercase tracking-widest">MILESTONES</span>
@@ -158,7 +158,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Leadership Showcase */}
       <section className="py-24 bg-surface-container-low border-t border-surface-container">
